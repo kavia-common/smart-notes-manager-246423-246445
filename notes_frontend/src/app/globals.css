@@ -1,10 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --color-primary: #000000;
-  --color-secondary: #FFFFFF;
-  --color-accent: #3B82F6;
-  --color-background: #FFFFFF;
+  /* Retro / Solarized Light Theme */
+  --color-background: #fdf6e3; /* base3 */
+  --color-surface: #eee8d5;    /* base2 */
+  --color-surface-highlight: #e6dfc4;
+  --color-text: #657b83;       /* base00 */
+  --color-text-heading: #073642; /* base02 */
+  --color-primary: #b58900;    /* yellow */
+  --color-secondary: #2aa198;  /* cyan */
+  --color-accent: #cb4b16;     /* orange */
+  --color-border: #93a1a1;     /* base1 */
 }
 
 * {
@@ -16,11 +22,79 @@
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  height: 100vh;
+  overflow: hidden; /* App-like feel */
   background-color: var(--color-background);
-  color: var(--color-primary);
+  color: var(--color-text);
+  font-family: 'Courier Prime', 'Courier New', monospace; /* Retro monospace feel */
 }
 
-body {
-  font-family: system-ui, -apple-system, sans-serif;
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-heading);
+  font-family: 'Georgia', 'Times New Roman', serif; /* Retro serif for headings */
+  font-weight: 700;
+}
+
+/* Custom scrollbar for retro feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text);
+}
+
+.retro-shadow {
+  box-shadow: 4px 4px 0px var(--color-border);
+}
+
+.retro-border {
+  border: 2px solid var(--color-text-heading);
+}
+
+.retro-input {
+  background-color: var(--color-background);
+  border: 2px solid var(--color-border);
+  padding: 0.5rem;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.retro-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 2px 2px 0px var(--color-primary);
+}
+
+.retro-btn {
+  background-color: var(--color-surface);
+  color: var(--color-text-heading);
+  border: 2px solid var(--color-text-heading);
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 2px 2px 0px var(--color-text-heading);
+}
+
+.retro-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px var(--color-text-heading);
+  background-color: var(--color-background);
+}
+
+.retro-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--color-text-heading);
+}
+
+.retro-btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
 }
